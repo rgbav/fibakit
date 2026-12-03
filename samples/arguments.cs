@@ -1,7 +1,8 @@
 #!/usr/bin/env dotnet
 #:include ../fibakit-arg-parser.cs
 
-// From the repository root: dotnet run samples/arguments.cs -- -p file.txt --mode fast -t red,blue -c 2 -v
+// dotnet run samples/arguments.cs -- -p file.txt --mode fast -t red,blue -c 2 -v
+
 var options = ParseArgs(cli => (
     // Required: -p file.txt
     path: cli.Get<string>('p'),

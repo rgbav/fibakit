@@ -19,7 +19,8 @@ Copy the file alongside your script, then include it:
 
 var options = ParseArgs(cli => (
     path: cli.Get<string>(["path", 'p']),
-    verbose: cli.GetFlag(["verbose", 'v'])));
+    verbose: cli.GetFlag(["verbose", 'v'])
+));
 
 Console.WriteLine(options);
 ```
@@ -33,6 +34,27 @@ dotnet run app.cs -- -p file.txt -v
 The `--` separates `dotnet run` options from your app's arguments. The parser
 also supports optional values, defaults, allowed values, arrays, and JSON. See
 the [sample](samples/arguments.cs) for more.
+
+## Result
+
+[`fibakit-result.cs`](fibakit-result.cs) provides `Result<T, TError>` for
+returning either `Ok(value)` or `Error(value)`. Copy it alongside your script
+and include it with `#:include fibakit-result.cs`. It requires the .NET 11 SDK.
+
+```csharp
+#!/usr/bin/env dotnet
+#:include fibakit-result.cs
+
+Result<int, string> result = int.TryParse("42", out var value)
+    ? Ok(value) 
+    : Error("Invalid number");
+
+Console.WriteLine(result switch
+{
+    Ok<int> ok => $"Value: {ok.Value}",
+    Error<string> error => $"Error: {error.Value}",
+});
+```
 
 ## Tests
 
