@@ -41,12 +41,19 @@ global using static ResultHelper;
 
 public record struct Ok<T>(T Value);
 
+public record struct Ok();
+
 public record struct Error<T>(T Value);
 
 public union Result<T, TError>(Ok<T>, Error<TError>);
 
+public union Result<TError>(Ok, Error<TError>);
+
 public static class ResultHelper
 {
     public static Ok<T> Ok<T>(T value) => new Ok<T>(value);
+
+    public static Ok Ok() => new Ok();
+
     public static Error<TError> Error<TError>(TError value) => new Error<TError>(value);
 }
