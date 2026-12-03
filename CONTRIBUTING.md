@@ -11,3 +11,5 @@ To contribute:
 
 Please keep additions simple and easy to copy into file-based apps.
 New files intended for users to copy must start with `fibakit-`.
+Use `global using static ...;` in these files to make their functionality
+available without extra imports.
