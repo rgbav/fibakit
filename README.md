@@ -56,13 +56,13 @@ Console.WriteLine(result switch
 });
 ```
 
-## Tests
+## Logging
 
-Run the basic argument parser tests with the .NET 11 SDK:
+[`fibakit-logging.cs`](fibakit-logging.cs) provides `LogInfo`, `LogWarn`, and
+`LogError` for timestamped console messages. Copy and include it like the other
+files; info and warnings go to stdout, and errors go to stderr. See the
+[sample](samples/logging.cs) for usage.
 
-```sh
-dotnet run tests/test-args.cs
-```
 
 ## License
 
